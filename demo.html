@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CI/CD Demo App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #007BFF, #00c6ff);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 320px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #007BFF;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🚀 CI/CD Demo</h1>
+        <p id="message">App successfully deployed on EC2</p>
+        <button onclick="updateMessage()">Click Me</button>
+        <div class="footer">Version 1.0</div>
+    </div>
+
+    <script>
+        function updateMessage() {
+            const messages = [
+                "🎉 CI/CD Pipeline Working!",
+                "✅ Deployment Successful!",
+                "🔥 Auto Deploy Triggered!",
+                "🚀 EC2 Serving Latest Build!"
+            ];
+
+            const random = Math.floor(Math.random() * messages.length);
+            document.getElementById("message").innerText = messages[random];
+        }
+    </script>
+
+</body>
+</html>
